@@ -70,7 +70,8 @@ GPS module: Waveshare NEO-M8T GNSS Timing HAT (u-blox NEO-M8T)
     to a version. Currently `volkovlabs-echarts-panel@7.3.0` (Business Charts), used by
     the WWVB dashboard's carrier-waveform row in homelab-utility. To upgrade, bump the
     version and redeploy the `monitoring` stack in Portainer (Pull and redeploy).
-- `cadvisor` (Docker) — Docker container resource metrics, port 8082
+- `cadvisor` (Docker) — Docker container resource metrics, port 8082; runs with `--disable_metrics=disk,diskIO,referenced_memory`
+  (the disk-usage scan filled its 256M limit with kernel slab and thrashed utility; nothing uses those metrics)
 - `portainer` (Docker) — container management UI
 
 ---

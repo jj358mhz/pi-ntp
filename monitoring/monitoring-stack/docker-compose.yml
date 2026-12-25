@@ -85,6 +85,11 @@ services:
       - '--housekeeping_interval=30s'
       - '--docker_only=true'
       - '--store_container_labels=false'
+      # No per-container disk-usage scans (disk, diskIO) or page walks (referenced_memory).
+      # The disk scan filled cadvisor's 256M cgroup with ~230M of dentry/inode slab; at the
+      # limit it thrashed (500+ MB/s reads) and dragged utility to load 24 on 2026-12-25.
+      # No dashboard or alert uses container_fs_* or referenced-memory metrics.
+      - '--disable_metrics=disk,diskIO,referenced_memory'
     mem_limit: 256M
 volumes:
   influxdb-data:
