@@ -66,6 +66,10 @@ GPS module: Waveshare NEO-M8T GNSS Timing HAT (u-blox NEO-M8T)
 
 - `influxdb` (Docker) — time series database, bucket: `ntp`
 - `grafana` (Docker) — dashboards, OIDC login via Authentik (see Authentication below)
+  - Plugins: `GF_PLUGINS_PREINSTALL` in the compose file installs them at startup, pinned
+    to a version. Currently `volkovlabs-echarts-panel@7.3.0` (Business Charts), used by
+    the WWVB dashboard's carrier-waveform row in homelab-utility. To upgrade, bump the
+    version and redeploy the stack.
 - `cadvisor` (Docker) — Docker container resource metrics, port 8082
 - `portainer` (Docker) — container management UI
 

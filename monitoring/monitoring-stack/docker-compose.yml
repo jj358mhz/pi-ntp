@@ -56,6 +56,10 @@ services:
       - GF_SECURITY_ALLOW_EMBEDDING=true
       - GF_PANELS_DISABLE_SANITIZE_HTML=true
 
+      # Plugins installed at startup, pinned. Business Charts (Apache ECharts) draws the
+      # WWVB carrier waveform in homelab-utility's wwvb-transmitter dashboard.
+      - GF_PLUGINS_PREINSTALL=volkovlabs-echarts-panel@7.3.0
+
       # Plugins
       - GF_INSTALL_PLUGINS=snuids-radar-panel,fatcloud-windrose-panel
     depends_on:
