@@ -42,7 +42,7 @@ GPS module: Waveshare NEO-M8T GNSS Timing HAT (u-blox NEO-M8T)
 ├── portainer-agent/            # Deploys to raspberrypi-ntp as a Portainer Git-backed stack
 │   └── docker-compose.yml      # portainer_agent container, pinned image version
 └── monitoring/
-    ├── monitoring-stack/       # Deploys to raspberrypi-utility as a Portainer Git-backed stack
+    ├── monitoring-stack/       # Deploys to raspberrypi-utility as the Portainer Git-backed stack `monitoring`
     │   └── .env.example        # Template — copy to .env on raspberrypi-utility, fill in real values
     ├── telegraf-ntp/           # Deploys to raspberrypi-ntp via Portainer + cron
     │   └── .env.example        # Template — copy to .env on raspberrypi-ntp, fill in real token
@@ -69,7 +69,7 @@ GPS module: Waveshare NEO-M8T GNSS Timing HAT (u-blox NEO-M8T)
   - Plugins: `GF_PLUGINS_PREINSTALL` in the compose file installs them at startup, pinned
     to a version. Currently `volkovlabs-echarts-panel@7.3.0` (Business Charts), used by
     the WWVB dashboard's carrier-waveform row in homelab-utility. To upgrade, bump the
-    version and redeploy the stack.
+    version and redeploy the `monitoring` stack in Portainer (Pull and redeploy).
 - `cadvisor` (Docker) — Docker container resource metrics, port 8082
 - `portainer` (Docker) — container management UI
 
@@ -98,7 +98,7 @@ timestamp-uncertainty figure over NMEA. Treat `ept` as informational only; `mode
 
 ### Portainer Git-backed stacks (monitoring-stack, portainer-agent)
 
-`monitoring/monitoring-stack/` and `portainer-agent/` are each deployed in Portainer as a
+`monitoring/monitoring-stack/` (Portainer stack name: `monitoring`) and `portainer-agent/` are each deployed in Portainer as a
 Git-backed stack pointed at this repo, with polling enabled — Portainer periodically checks the
 repo and **auto-redeploys on changes to the relevant `docker-compose.yml`**, no manual `docker
 compose up` or copy step required. A commit + push to `main` is enough to ship a change to these
